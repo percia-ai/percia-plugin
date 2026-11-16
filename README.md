@@ -7,7 +7,7 @@
 
 # Percia for Claude
 
-Watch cameras and video with AI vision from a conversation. Describe what to look for in plain words ("tell me when a person is at the front door"), add a phone as a camera by scanning a QR code, and get an alert, with the reason and a photo of the moment, in Slack, email or a webhook.
+Watch cameras and video with AI vision from a conversation. Describe what to look for in plain words ("tell me when a person is at the front door"), add a phone, tablet or computer as a camera by scanning a QR code or opening a link, and get an alert, with the reason and a photo of the moment, in Slack, email or a webhook.
 
 This plugin bundles:
 
@@ -19,7 +19,7 @@ This plugin bundles:
 1. Add the plugin (Claude chat, Cowork or Claude Code) and connect Percia when asked.
 2. Ask, for example: "Watch my front door camera for a person and tell me in Slack." Percia delivers by itself; Claude does not need to keep checking.
 
-You need a free Percia account (research preview): https://playground.percia.ai. Alerts to Slack, Home Assistant or a webhook are connected by you on Percia's own page: Claude can only hand you the link.
+You need a Percia account (research preview): https://playground.percia.ai. Pricing: 10 free camera-minutes every month, plus 50 free minutes once when you add a card, then pay as you go at $0.50 per camera-hour. Cameras on a private network (ONVIF, RTSP, Frigate, Home Assistant) connect through the open-source Percia bridge: https://github.com/velvee-ai/percia-bridge. Alerts to Slack, Home Assistant or a webhook are connected by you on Percia's own page: Claude can only hand you the link.
 
 ## Good to know
 
@@ -32,6 +32,6 @@ You need a free Percia account (research preview): https://playground.percia.ai.
 
 ## Maintenance
 
-The skills are copied from the Percia application repository (`scripts/sync-plugin.mjs`); change them there, not here. The connector is the directory edition of the MCP server: it has `read`, `write` and `delete` tools instead of a code-execution tool.
+The skills are copied from the Percia application repository (`scripts/sync-plugin.mjs`); change them there, not here (the billing and device-neutral wording in this branch still needs the same edit in that repository, or the next sync will overwrite it). The connector is the directory edition of the MCP server: it has `read`, `write` and `delete` tools instead of a code-execution tool.
 
 License: MIT.
