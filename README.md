@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/brand/lockup-white.svg">
+    <img alt="Percia" src=".github/brand/lockup-black.svg" width="220">
+  </picture>
+</p>
+
 # Percia for Claude
 
 Watch cameras and video with AI vision from a conversation. Describe what to look for in plain words ("tell me when a person is at the front door"), add a phone as a camera by scanning a QR code, and get an alert, with the reason and a photo of the moment, in Slack, email or a webhook.
@@ -20,7 +27,8 @@ You need a free Percia account (research preview): https://playground.percia.ai.
 - What Percia keeps and who processes it: https://privacy.percia.ai/privacy/
 - Terms: https://www.percia.ai/terms
 - Docs for developers and agents: https://playground.percia.ai/coding-agents and https://playground.percia.ai/llms.txt
-- Support: support@velvee.ai
+- Support: support@percia.ai
+- Community: [Discord](https://discord.gg/ubPCpJyEG) and support@percia.ai
 
 ## Maintenance
 
