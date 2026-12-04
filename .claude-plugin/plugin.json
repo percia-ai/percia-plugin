@@ -5,11 +5,11 @@
   "description": "Watch cameras and video with AI vision from a conversation: describe what to look for, add a phone as a camera, and get alerts in Slack, email or a webhook. Includes the Percia connector and task skills.",
   "icon": "./icon.png",
   "author": {
-    "name": "Velvee, Inc.",
+    "name": "Percia",
     "url": "https://www.percia.ai"
   },
   "homepage": "https://playground.percia.ai/coding-agents",
-  "repository": "https://github.com/velvee-ai/percia-plugin",
+  "repository": "https://github.com/percia-ai/percia-plugin",
   "license": "MIT",
   "keywords": [
     "camera",
