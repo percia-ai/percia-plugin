@@ -19,7 +19,7 @@ This plugin bundles:
 1. Add the plugin (Claude chat, Cowork or Claude Code) and connect Percia when asked.
 2. Ask, for example: "Watch my front door camera for a person and tell me in Slack." Percia delivers by itself; Claude does not need to keep checking.
 
-You need a Percia account (research preview): https://playground.percia.ai. Pricing: 10 free camera-minutes every month, plus 50 free minutes once when you add a card, then pay as you go at $0.50 per camera-hour. Cameras on a private network (ONVIF, RTSP, Frigate, Home Assistant) connect through the open-source Percia bridge: https://github.com/velvee-ai/percia-bridge. Alerts to Slack, Home Assistant or a webhook are connected by you on Percia's own page: Claude can only hand you the link.
+You need a Percia account (research preview): https://playground.percia.ai. Pricing: 10 free camera-minutes every month, plus 50 free minutes once when you add a card, then pay as you go at $0.50 per camera-hour. Cameras on a private network (ONVIF, RTSP, Frigate, Home Assistant) connect through the open-source Percia bridge: https://github.com/percia-ai/percia-bridge. Alerts to Slack, Home Assistant or a webhook are connected by you on Percia's own page: Claude can only hand you the link.
 
 ## Good to know
 
