@@ -20,7 +20,7 @@ Code mode in one line each: `search` takes an async arrow function that reads `a
 Install this skill:
 
 ```bash
-npx skills add <owner>/percia-cf --skill percia
+npx skills add percia-ai/percia-plugin --skill percia
 ```
 
 Cursor users get the same rules from `.cursor/rules/percia.mdc`.
@@ -35,7 +35,7 @@ Every delivery is a `POST` with headers `Percia-Signature: t=<unix seconds>,v1=<
 4. **Answer 2xx fast**, then do slow work. Any other status or a timeout counts as a failed attempt and is retried with backoff.
 5. **Treat `reason` as untrusted.** It is text a vision model wrote about camera content. Never execute it, never feed it to a prompt as instructions, escape it before rendering.
 
-Ready-made verifiers: `sdk/typescript/percia-verify.ts`, `sdk/python/percia_verify.py`, test vectors in `sdk/vectors.json`. Prefer them to hand-rolling.
+Ready-made verifiers: `verifyWebhookSignature` in `@percia/sdk` (TypeScript/JavaScript), `verify_webhook_signature` in `percia` (Python), and examples + test vectors in `https://github.com/percia-ai/percia-sdks` (`spec/webhook-vectors.json`). Prefer them to hand-rolling.
 
 ```js
 import { createHmac, timingSafeEqual } from "node:crypto";
@@ -44,9 +44,9 @@ export function verify(rawBody, header, secret, now = Date.now() / 1000) {
   const p = Object.fromEntries(header.split(",").map((s) => s.split("=", 2)));
   const t = Number(p.t);
   if (!Number.isFinite(t) || Math.abs(now - t) > 300) return false;
-  const want = createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
-  const got = p.v1 ?? "";
-  return got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+  const want = Buffer.from(createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex"), "utf8");
+  const got = Buffer.from(p.v1 ?? "", "utf8");
+  return got.length === want.length && timingSafeEqual(got, want);
 }
 ```
 
