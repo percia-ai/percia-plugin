@@ -5,7 +5,7 @@ description: "Set up a webhook receiver for Percia alerts. Use when writing or r
 
 # Set up a webhook receiver
 
-Every delivery is a `POST` with `Percia-Signature: t=<unix seconds>,v1=<hex>`. Full contract: `/docs/webhooks.md`. Ready-made verifiers: `sdk/typescript/percia-verify.ts`, `sdk/python/percia_verify.py`, vectors in `sdk/vectors.json`. Prefer them to hand-rolling.
+Every delivery is a `POST` with `Percia-Signature: t=<unix seconds>,v1=<hex>`. Full contract: `/docs/webhooks.md`. Ready-made verifiers: `verifyWebhookSignature` in `@percia/sdk` (TypeScript/JavaScript), `verify_webhook_signature` in `percia` (Python), and examples + test vectors in `https://github.com/percia-ai/percia-sdks` (`spec/webhook-vectors.json`). Prefer them to hand-rolling.
 
 Apply all of these, in this order:
 
